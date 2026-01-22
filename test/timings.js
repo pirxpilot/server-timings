@@ -21,10 +21,7 @@ test('timings', async t => {
     await setTimeout(11);
     const delta = tm.end(key);
     t.assert.ok(delta >= 10, `${delta} >= 10`);
-    t.assert.match(
-      tm.header(),
-      /^test; dur=\d\d\.\d\d; desc="test description"$/
-    );
+    t.assert.match(tm.header(), /^test; dur=\d\d\.\d\d; desc="test description"$/);
   });
 
   await t.test('multiple timings', async t => {
@@ -39,9 +36,6 @@ test('timings', async t => {
     await setTimeout(6);
     const delta2 = tm.end(key2);
     t.assert.ok(delta2 >= 15, `${delta2} >= 15`);
-    t.assert.match(
-      tm.header(),
-      /^test1; dur=\d\d\.\d\d; desc="a", test2; dur=\d\d\.\d\d$/
-    );
+    t.assert.match(tm.header(), /^test1; dur=\d\d\.\d\d; desc="a", test2; dur=\d\d\.\d\d$/);
   });
 });

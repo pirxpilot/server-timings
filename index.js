@@ -18,14 +18,14 @@ serverTimings.start = start;
 serverTimings.end = end;
 
 function start(...args) {
-  return function (_req, res, next) {
+  return (_req, res, next) => {
     res.locals?.timings?.start(...args);
     next();
   };
 }
 
 function end(...args) {
-  return function (_req, res, next) {
+  return (_req, res, next) => {
     res.locals?.timings?.end(...args);
     next();
   };
