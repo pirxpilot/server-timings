@@ -1,6 +1,6 @@
 {
   "name": "@pirxpilot/server-timings",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Adds `Server-Timings` header",
   "type": "module",
   "exports": "./index.js",
