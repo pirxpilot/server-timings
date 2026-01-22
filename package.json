@@ -2,6 +2,8 @@
   "name": "@pirxpilot/server-timings",
   "version": "1.0.0",
   "description": "Adds `Server-Timings` header",
+  "type": "module",
+  "exports": "./index.js",
   "scripts": {
     "test": "make check"
   },
@@ -18,7 +20,7 @@
     "on-headers": "^1.0.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.4"
+    "@biomejs/biome": "2.3.11"
   },
   "repository": {
     "type": "git",

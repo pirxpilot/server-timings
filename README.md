@@ -11,12 +11,14 @@ This is a modernized fork of [server-timings]
 Load the middleware as early as possible to record the request timing:
 
 ```js
-const express = require('express');
+import express from 'express';
+import timings from 'server-timings';
+import routes from './routes.js';
+
 const app = express();
-const timings = require('server-timings');
 
 app.use(timings);
-app.use(require('./routes'));
+app.use(routes);
 ```
 
 This will automatically add a `Server-Timing` header shown in milliseconds.
@@ -38,9 +40,12 @@ To include additional timings the middleware exposes two methods on the `res.loc
 As well as being exposed in `res.locals.timings` you can also call start and end as middleware:
 
 ```js
+import timings from 'server-timings';
+import routes from './routes.js';
+
 app.use(timings);
 app.use(timings.start('routing'));
-app.use(require('./routes'));
+app.use(routes);
 app.use(timings.end('routing'));
 ```
 [server-timings]: https://npmjs.org/package/server-timings
