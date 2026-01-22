@@ -1,9 +1,7 @@
-const onHeaders = require('on-headers');
-const { makeTimings } = require('./lib/timings');
+import onHeaders from 'on-headers';
+import { makeTimings } from './lib/timings.js';
 
-module.exports = serverTimings;
-
-function serverTimings(_req, res, next) {
+export default function serverTimings(_req, res, next) {
   const tms = makeTimings();
   tms.start('total');
 
@@ -17,14 +15,14 @@ function serverTimings(_req, res, next) {
 serverTimings.start = start;
 serverTimings.end = end;
 
-function start(...args) {
+export function start(...args) {
   return (_req, res, next) => {
     res.locals?.timings?.start(...args);
     next();
   };
 }
 
-function end(...args) {
+export function end(...args) {
   return (_req, res, next) => {
     res.locals?.timings?.end(...args);
     next();

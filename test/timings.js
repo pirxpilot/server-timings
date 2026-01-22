@@ -1,7 +1,6 @@
-const { test } = require('node:test');
-const { setTimeout } = require('node:timers/promises');
-
-const { makeTimings } = require('../lib/timings');
+import { test } from 'node:test';
+import { setTimeout } from 'node:timers/promises';
+import { makeTimings } from '../lib/timings.js';
 
 test('timings', async t => {
   await t.test('withou description', async t => {
